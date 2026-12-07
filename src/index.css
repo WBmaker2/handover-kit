@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --surface-canvas: #F6F5F1;
+    --surface-panel: #FFFFFF;
+    --surface-muted: #EFECE6;
+    --ink-primary: #18212F;
+    --ink-secondary: #475569;
+    --accent-primary: #1D4ED8;
+    --accent-teal: #0F766E;
+    --border-subtle: #E2DFD7;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color: var(--ink-primary);
+    background-color: var(--surface-canvas);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Modern Web Guidance: Native <dialog> scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background: var(--surface-panel);
+  color: var(--ink-primary);
+  box-shadow: 0 20px 50px -12px rgb(15 23 42 / 0.24);
+  max-width: min(92vw, 34rem);
+  width: 100%;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(15 23 42 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+/* Modern Web Guidance: Accessible Tabs underline indicator (WCAG 1.4.1) */
+.handover-tablist {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.handover-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.handover-tab {
+  position: relative;
+  flex: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.handover-tab[aria-selected="true"] {
+  color: var(--accent-primary);
+}
+
+.handover-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent-primary);
+}
+
+/* Modern Web Guidance: Responsive Table with @container query & sticky header */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.625rem;
+  background: var(--surface-panel);
+}
+
+.handover-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.handover-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: #F4F2EC;
+  border-bottom: 1px solid var(--border-subtle);
+  font-weight: 600;
+  color: #334155;
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+
+.handover-table tbody td,
+.handover-table tbody th {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #EFECE6;
+  vertical-align: top;
+}
+
+.handover-table tbody tr:last-child td,
+.handover-table tbody tr:last-child th {
+  border-bottom: none;
+}
+
+@container (width < 640px) {
+  .handover-table,
+  .handover-table thead,
+  .handover-table tbody,
+  .handover-table tr,
+  .handover-table th,
+  .handover-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .handover-table thead {
+    display: none;
+  }
+
+  .handover-table tbody tr {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .handover-table tbody td,
+  .handover-table tbody th {
+    padding: 0.3rem 0;
+    border-bottom: none;
+  }
+
+  .handover-table tbody td[data-label]::before {
+    content: attr(data-label) " · ";
+    font-weight: 600;
+    color: #64748B;
+    font-size: 0.75rem;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .table-wrapper {
+    overflow: visible;
+    border-color: #cbd5e1;
+  }
+}
